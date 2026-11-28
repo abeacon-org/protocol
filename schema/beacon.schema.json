@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://abeacon.sh/protocol/0.3/beacon.schema.json",
+  "title": "Beacon",
+  "description": "One beacon, as the Beacon protocol v0.3 answers it: beacon is its creator's part, verification the server's. A server may add fields beside these, as a search adds away.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "The beacon’s page on the server that keeps it: https://abeacon.sh/beacon/{id} on aBeacon."
+    },
+    "beacon": {
+      "$ref": "#/$defs/BeaconBody"
+    },
+    "verification": {
+      "$ref": "#/$defs/Verification"
+    }
+  },
+  "required": ["id", "url", "beacon", "verification"],
+  "$defs": {
+    "BeaconBody": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Its creator’s or source’s own words, written up to 600 characters. Lists may show contact details masked, as \"[phone: open this beacon]\"; reading the one beacon shows them."
+        },
+        "location": {
+          "$ref": "#/$defs/BeaconLocation"
+        },
+        "expires": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When it expires, unless its creator renews it."
+        }
+      },
+      "required": ["text", "location", "expires"],
+      "additionalProperties": false
+    },
+    "BeaconLocation": {
+      "type": ["object", "null"],
+      "properties": {
+        "lat": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90,
+          "example": 30.26721
+        },
+        "lng": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180,
+          "example": -97.74306
+        },
+        "updated": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the point was sent: how old it is."
+        }
+      },
+      "required": ["lat", "lng", "updated"],
+      "description": "Null: it applies anywhere (remote work, for one).",
+      "additionalProperties": false
+    },
+    "Verification": {
+      "type": "object",
+      "properties": {
+        "issuer": {
+          "type": "string",
+          "example": "abeacon.sh",
+          "description": "The server that wrote it: abeacon.sh on aBeacon."
+        },
+        "description": {
+          "type": "string",
+          "example": "Nothing about who made this was checked. Active 2 days. Never reported.",
+          "description": "What the issuer checked about who is behind the beacon, and its record."
+        }
+      },
+      "required": ["issuer", "description"],
+      "additionalProperties": false
+    }
+  }
+}

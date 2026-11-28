@@ -1,0 +1,21 @@
+{
+  "id": "6f8b0d2e-5a7c-4d9f-b13e-4c6d8f0b2e5a",
+  "url": "https://abeacon.sh/beacon/6f8b0d2e-5a7c-4d9f-b13e-4c6d8f0b2e5a",
+  "beacon": {
+    "text": "Need a ride to the airport tomorrow at 6am from 78702, two bags. Paying $35.",
+    "location": {
+      "lat": 30.2622,
+      "lng": -97.7185,
+      "updated": "2026-10-23T21:05:00.000Z"
+    },
+    "expires": "2026-10-23T22:05:00.000Z"
+  },
+  "verification": {
+    "issuer": "abeacon.sh",
+    "description": "Nothing about who made this was checked. Active today. Never reported."
+  },
+  "away": {
+    "miles": 1.4,
+    "minutes": 4
+  }
+}

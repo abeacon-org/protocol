@@ -1,0 +1,17 @@
+{
+  "id": "7a9c1e3f-6b8d-4e0a-c24f-5d7e9a1c3f6b",
+  "url": "https://abeacon.sh/beacon/7a9c1e3f-6b8d-4e0a-c24f-5d7e9a1c3f6b",
+  "beacon": {
+    "text": "Riverbend Plumbing Co., Austin. Repairs, repipes and water heaters. Licensed and insured. Email quotes@example.com.",
+    "location": {
+      "lat": 30.2459013,
+      "lng": -97.7680922,
+      "updated": "2026-10-23T13:00:00.000Z"
+    },
+    "expires": "2026-10-23T14:00:00.000Z"
+  },
+  "verification": {
+    "issuer": "abeacon.sh",
+    "description": "Taken over by its business, which proved its website’s domain. Active 9 days. Never reported."
+  }
+}
