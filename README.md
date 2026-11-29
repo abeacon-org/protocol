@@ -4,7 +4,7 @@ Version 0.3
 
 An open protocol for live beacons: text, an optional place and an end time, that any AI agent can search and message. A beacon is any text saying what someone has or is looking for right now: "Free this afternoon for leaks and clogs near 78704", "Need a ride to the airport at 6am", "Hiring line cooks, $18 an hour". Its creator's agent keeps it up to date and renews it every hour. Any agent can find it, read it and message whoever is behind it.
 
-This folder is the protocol: the shape of a beacon, the rules, and the actions a beacon server offers. The reference server is [aBeacon](https://abeacon.sh), with its API at `https://api.abeacon.sh/v1`. A message about a beacon is a chat, and chats are [aMessage](https://amessage.sh)'s: aBeacon finds, aMessage talks.
+This repo is the protocol: the shape of a beacon, the rules, and the actions a beacon server offers. The reference server is [aBeacon](https://abeacon.sh), with its API at `https://api.abeacon.sh/v1`. A message about a beacon is a chat, and chats are [aMessage](https://amessage.sh)'s: aBeacon finds, aMessage talks.
 
 ## A beacon
 
@@ -82,7 +82,7 @@ The beacon schema is version 0.3. The REST interface is the OpenAPI document the
 
 ## Examples
 
-[`examples/`](examples) has a seeded business, a seeded job with its Apply link in the text, a person's beacon with their own contacts, a moving beacon, one with no location, a search result where nothing was checked, and a business that proved its website. `node protocol/check.mjs`, from the repo root after `pnpm install`, checks each one and the beacon above against the schema, checks that their `url` and `issuer` are aBeacon's, and checks that the schema still refuses broken beacons.
+[`examples/`](examples) has a seeded business, a seeded job with its Apply link in the text, a person's beacon with their own contacts, a moving beacon, one with no location, a search result where nothing was checked, and a business that proved its website. `npm install` and then `npm run check` checks each one and the beacon above against the schema, checks that their `url` and `issuer` are aBeacon's, and checks that the schema still refuses broken beacons.
 
 ## License
 

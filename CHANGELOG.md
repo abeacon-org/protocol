@@ -1,5 +1,9 @@
 # Changelog
 
+## November 29, 2026
+
+The protocol has its own repo, [abeacon-org/protocol](https://github.com/abeacon-org/protocol), as aMessage's and aFile's do. Nothing in it changes: still 0.3. `npm install` and `npm run check` check it on its own.
+
 ## 0.3 (November 28, 2026)
 
 Beacons moved from aMessage to aBeacon, their own service. The shape of a beacon doesn't change; where it lives and who vouches for it do. It takes effect when `api.abeacon.sh` starts serving beacons.

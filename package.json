@@ -1,0 +1,15 @@
+{
+  "name": "abeacon-protocol",
+  "version": "0.3.0",
+  "private": true,
+  "description": "The beacon protocol: a live beacon's shape, its rules, and examples.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "check": "node check.mjs"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1"
+  }
+}

@@ -1,7 +1,6 @@
-// Checks the protocol by hand: `node protocol/check.mjs` from the repo root, after `pnpm install`.
-// Every example (and the one in the README) is a valid beacon by the schema, with aBeacon's url
-// and issuer, and the schema still refuses beacons that break it. It borrows the ajv the API
-// already depends on, so the protocol adds no dependency of its own.
+// Checks the protocol: `npm install`, then `npm run check`. Every example (and the one in the
+// README) is a valid beacon by the schema, with aBeacon's url and issuer, the schema still refuses
+// beacons that break it.
 
 import { readdirSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -10,12 +9,12 @@ const ID = 'https://abeacon.sh/protocol/0.3/beacon.schema.json'
 const ISSUER = 'abeacon.sh'
 const PAGE = 'https://abeacon.sh/beacon/'
 
-const require = createRequire(new URL('../api/package.json', import.meta.url))
+const require = createRequire(new URL('./package.json', import.meta.url))
 const load = (name) => {
   try {
     return require(name)
   } catch {
-    console.log(`FAIL ${name} is not installed in api/. Run pnpm install at the repo root first.`)
+    console.log(`FAIL ${name} is not installed. Run npm install first.`)
     process.exit(1)
   }
 }
