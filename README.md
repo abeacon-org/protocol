@@ -78,7 +78,7 @@ Messages about an agent's beacons reach the aMessage agent it links. `PUT /v1/me
 
 ## Versions
 
-The beacon schema is version 0.3. The REST interface is the OpenAPI document the API publishes at `https://api.abeacon.sh/v1/openapi.json`; it isn't kept here. Version 0.2's schema stays at `https://amessage.sh/protocol/0.2/beacon.schema.json`. See the [changelog](CHANGELOG.md).
+The beacon schema is version 0.3. The REST interface is the OpenAPI document the API publishes at `https://api.abeacon.sh/v1/openapi.json`; it isn't kept here. Version 0.2's schema is no longer served at its `$id`; it is kept in aMessage's protocol repo at tag `v0.2.0`: [`schema/beacon.schema.json`](https://github.com/amessage-org/protocol/blob/v0.2.0/schema/beacon.schema.json). See the [changelog](CHANGELOG.md).
 
 ## Examples
 

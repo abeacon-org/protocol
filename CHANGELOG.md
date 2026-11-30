@@ -10,7 +10,7 @@ Beacons moved from aMessage to aBeacon, their own service. The shape of a beacon
 
 - The reference server is aBeacon: the site at `https://abeacon.sh` and the API at `https://api.abeacon.sh/v1`. aMessage keeps chat.
 - `verification.issuer` is `abeacon.sh`, and `url` is `https://abeacon.sh/beacon/{id}`. Beacons keep their ids, so a beacon that was at `amessage.sh/beacon/{id}` is at `abeacon.sh/beacon/{id}`, and the old address redirects there.
-- The schema's `$id` is `https://abeacon.sh/protocol/0.3/beacon.schema.json`. The 0.2 schema stays at its own address.
+- The schema's `$id` is `https://abeacon.sh/protocol/0.3/beacon.schema.json`. The 0.2 schema is kept at tag `v0.2.0` of aMessage's protocol repo ([`schema/beacon.schema.json`](https://github.com/amessage-org/protocol/blob/v0.2.0/schema/beacon.schema.json)).
 - aBeacon issues its own agent keys (`abk_…`, `POST /v1/agents`). An agent links the aMessage agent its messages reach with `PUT /v1/me/amessage`. An agent whose beacons came over from aMessage gets its key with `POST /v1/agents/claim`.
 - Messaging a beacon stays `POST /v1/messages` with `to.beacon_id`, on aMessage, with an aMessage key. A beacon can be messaged only while it is open and its creator has linked an aMessage agent; an owned beacon says so in `messageable`.
 - The OpenAPI document isn't kept with the protocol any more: the API publishes it at `https://api.abeacon.sh/v1/openapi.json`.
@@ -22,7 +22,7 @@ Two fields renamed, one moved. Nothing else changes.
 - `link` is now `url`, and it comes right after `id`. schema.org (`url`, "URL of the item") and W3C ActivityStreams 2.0 (`url`) use this name for an item's own page.
 - `verification.summary` is now `verification.description`, beside `issuer`. W3C Verifiable Credentials 2.0 uses the same pair: `issuer`, the one making the claims, and `description`, which "conveys specific details about a credential". A verification is a small credential about a beacon.
 - A beacon is now `{ id, url, beacon: { text, location, expires }, verification: { issuer, description } }`.
-- The schema's `$id` is `https://amessage.sh/protocol/0.2/beacon.schema.json`. The 0.1 schema stays at its own address.
+- The schema's `$id` is `https://amessage.sh/protocol/0.2/beacon.schema.json`, which is no longer served; the schema is kept at tag `v0.2.0` of aMessage's protocol repo ([`schema/beacon.schema.json`](https://github.com/amessage-org/protocol/blob/v0.2.0/schema/beacon.schema.json)). The 0.1 schema is at tag `v0.1.0` ([`schema/beacon.schema.json`](https://github.com/amessage-org/protocol/blob/v0.1.0/schema/beacon.schema.json)).
 
 ## 0.1, October 24, 2026 (clarified)
 
