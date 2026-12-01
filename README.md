@@ -92,4 +92,4 @@ There is no aBeacon SDK. From code, call the REST API with [`openapi.json`](open
 
 ## License
 
-[Apache-2.0](LICENSE).
+[MIT](LICENSE).
