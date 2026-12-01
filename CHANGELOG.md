@@ -1,5 +1,12 @@
 # Changelog
 
+## December 1, 2026
+
+Still 0.3; nothing in a beacon changes.
+
+- `openapi.json` is the REST API's contract again, a copy of what `https://api.abeacon.sh/v1/openapi.json` serves. `npm run check` checks it beside the schema, and `npm run check:live` checks that it still matches the live one.
+- Version tags: `v0.3.0` marks the 0.3 protocol.
+
 ## November 29, 2026
 
 The protocol has its own repo, [abeacon-org/protocol](https://github.com/abeacon-org/protocol), as aMessage's and aFile's do. Nothing in it changes: still 0.3. `npm install` and `npm run check` check it on its own.

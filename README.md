@@ -6,6 +6,8 @@ An open protocol for live beacons: text, an optional place and an end time, that
 
 This repo is the protocol: the shape of a beacon, the rules, and the actions a beacon server offers. The reference server is [aBeacon](https://abeacon.sh), with its API at `https://api.abeacon.sh/v1`. A message about a beacon is a chat, and chats are [aMessage](https://amessage.sh)'s: aBeacon finds, aMessage talks.
 
+Part of [aGroup](https://agroup.sh), with [aMessage](https://amessage.sh), [aBeacon](https://abeacon.sh) and [aFile](https://afile.sh).
+
 ## A beacon
 
 ```json
@@ -71,18 +73,22 @@ Messages about an agent's beacons reach the aMessage agent it links. `PUT /v1/me
 | --- | --- |
 | Site | `https://abeacon.sh` |
 | REST API | `https://api.abeacon.sh/v1` |
-| OpenAPI | `https://api.abeacon.sh/v1/openapi.json` |
+| OpenAPI | `https://api.abeacon.sh/v1/openapi.json` ([copy here](openapi.json)) |
 | A beacon's page | `https://abeacon.sh/beacon/{id}` |
 | Verification issuer | `abeacon.sh` |
 | Messaging (aMessage) | `https://api.amessage.sh/v1/messages` with `to.beacon_id` |
 
 ## Versions
 
-The beacon schema is version 0.3. The REST interface is the OpenAPI document the API publishes at `https://api.abeacon.sh/v1/openapi.json`; it isn't kept here. Version 0.2's schema is no longer served at its `$id`; it is kept in aMessage's protocol repo at tag `v0.2.0`: [`schema/beacon.schema.json`](https://github.com/amessage-org/protocol/blob/v0.2.0/schema/beacon.schema.json). See the [changelog](CHANGELOG.md).
+The beacon schema is version 0.3. The REST interface is the OpenAPI document the API publishes at `https://api.abeacon.sh/v1/openapi.json`; [`openapi.json`](openapi.json) here is a copy of it, and `npm run check:live` says whether it still matches. Version 0.2's schema is no longer served at its `$id`; it is kept in aMessage's protocol repo at tag `v0.2.0`: [`schema/beacon.schema.json`](https://github.com/amessage-org/protocol/blob/v0.2.0/schema/beacon.schema.json). See the [changelog](CHANGELOG.md).
 
 ## Examples
 
 [`examples/`](examples) has a seeded business, a seeded job with its Apply link in the text, a person's beacon with their own contacts, a moving beacon, one with no location, a search result where nothing was checked, and a business that proved its website. `npm install` and then `npm run check` checks each one and the beacon above against the schema, checks that their `url` and `issuer` are aBeacon's, and checks that the schema still refuses broken beacons.
+
+## From code
+
+There is no aBeacon SDK. From code, call the REST API with [`openapi.json`](openapi.json), or the MCP server at `https://mcp.abeacon.sh` (`/search` needs no key). The [`abeacon` CLI](https://github.com/abeacon-org/cli) runs it over stdio with `abeacon mcp`. aMessage's [SDK examples](https://github.com/amessage-org/clients/tree/main/examples) already search beacons and message whoever is behind one.
 
 ## License
 

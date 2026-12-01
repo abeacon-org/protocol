@@ -6,7 +6,8 @@
   "license": "Apache-2.0",
   "type": "module",
   "scripts": {
-    "check": "node check.mjs"
+    "check": "node check.mjs",
+    "check:live": "node check.mjs --live"
   },
   "devDependencies": {
     "ajv": "8.20.0",

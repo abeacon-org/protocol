@@ -1,6 +1,7 @@
 // Checks the protocol: `npm install`, then `npm run check`. Every example (and the one in the
 // README) is a valid beacon by the schema, with aBeacon's url and issuer, the schema still refuses
-// beacons that break it.
+// beacons that break it, and openapi.json is the REST API's contract, with the same beacon as the
+// schema. `npm run check:live` also checks that openapi.json is what api.abeacon.sh serves now.
 
 import { readdirSync, readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -78,6 +79,27 @@ const accepted = Object.entries(broken).filter(([, breakIt]) =>
 for (const [what] of accepted) fail('schema', `accepts ${what}`)
 if (!accepted.length)
   console.log(`ok   schema refuses ${Object.keys(broken).length} broken beacons`)
+
+// The REST contract: OpenAPI 3, for api.abeacon.sh, with a beacon shaped as the schema says.
+const LIVE = 'https://api.abeacon.sh/v1/openapi.json'
+const text = read('./openapi.json')
+const openapi = JSON.parse(text)
+if (!/^3\./.test(openapi.openapi ?? '')) fail('openapi.json', `openapi is ${openapi.openapi}, not 3.x`)
+if (openapi.servers?.[0]?.url !== 'https://api.abeacon.sh')
+  fail('openapi.json', `its server is ${openapi.servers?.[0]?.url}, not https://api.abeacon.sh`)
+for (const path of ['/v1/agents', '/v1/beacons', '/v1/beacons/{id}', '/v1/beacons/{id}/renewals', '/v1/me/beacons'])
+  if (!openapi.paths?.[path]) fail('openapi.json', `has no ${path}`)
+const beacon = openapi.components?.schemas?.Beacon
+const same = (a, b) => JSON.stringify([...(a ?? [])].sort()) === JSON.stringify([...(b ?? [])].sort())
+if (!same(beacon?.required, schema.required))
+  fail('openapi.json', `its Beacon requires ${beacon?.required}, the schema ${schema.required}`)
+if (!failed) console.log(`ok   openapi.json ${openapi.info?.version}, ${Object.keys(openapi.paths).length} paths`)
+if (process.argv.includes('--live')) {
+  const live = await (await fetch(LIVE)).json()
+  if (JSON.stringify(live) !== JSON.stringify(openapi))
+    fail('openapi.json', `differs from ${LIVE}: save the live one here, two-space indented`)
+  else console.log(`ok   openapi.json is what ${LIVE} serves`)
+}
 
 if (failed) {
   console.log(`${failed} failed`)
